@@ -16,4 +16,8 @@ class Vector3:
     def __sub__(self, other):
         return Vector3(self.x - other.x, self.y - other.y, self.z - other.z)
 
+    def dot(self, other):
+        return (self.x * other.x + self.y * other.y + self.z * other.z)
+
+
 
