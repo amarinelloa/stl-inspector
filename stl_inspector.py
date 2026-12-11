@@ -39,8 +39,5 @@ class Triangle:
     def area(self):
         ab = self.b - self.a
         ac = self.c - self.a
-        return ab.cross(ac).length()/2
+        return ab.cross(ac).length()/ 2
 
-
-t = Triangle(Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 1, 0))
-print(t.area())
