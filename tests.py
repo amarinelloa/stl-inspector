@@ -1,0 +1,16 @@
+from stl_inspector import Vector3, Triangle
+
+a = Vector3(1,0, 0)
+b = Vector3(0, 1, 0)
+c = Vector3(0, 0, 0)
+d = Vector3(1,2, 3)
+e = Vector3(4, 5, 6)
+
+
+t = Triangle(a, b, c)
+n = t.normal()
+assert t.area() == 0.5
+assert d.dot(e) == 32
+assert n.x  == 0.0
+assert n.y  == 0.0
+assert n.z  == 1.0
