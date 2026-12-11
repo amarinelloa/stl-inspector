@@ -36,8 +36,19 @@ class Triangle:
     def __repr__(self):
         return f"Triangle({self.a}, {self.b}, {self.c})"
 
-    def area(self):
+    def _edge_cross(self):
         ab = self.b - self.a
         ac = self.c - self.a
-        return ab.cross(ac).length()/ 2
+        return ab.cross(ac)
+
+    def area(self):
+        return self._edge_cross().length() / 2
+
+    def normal(self):
+        n = self._edge_cross()
+        length = n.length()
+        return Vector3(n.x/length, n.y/length, n.z/length) if length != 0 else Vector3(0, 0, 0)
+
+    
+    
 
