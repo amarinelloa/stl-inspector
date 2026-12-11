@@ -19,14 +19,20 @@ class Vector3:
     def dot(self, other):
         return (self.x * other.x + self.y * other.y + self.z * other.z)
 
-    def cross(self,other):
+    def cross(self, other):
         return Vector3(
             self.y * other.z - self.z * other.y,
             self.z * other.x - self.x * other.z,
             self.x * other.y - self.y * other.x
         )
 
+class Triangle:
+    def __init__(self, a, b, c):
+        self.a = a
+        self.b = b
+        self.c = c
 
-
+    def __repr__(self):
+        return f"Triangle({self.a}, {self.b}, {self.c})"
 
 
