@@ -16,14 +16,4 @@ class Vector3:
     def __sub__(self, other):
         return Vector3(self.x - other.x, self.y - other.y, self.z - other.z)
 
-a = Vector3(1, 2, 3)
-b = Vector3(1, 1, 1)
-c = a + b
-d = a - b
-e = b - a
-print(c)
-print(c.length())
-print(d)
-print(d.length())
-print(e)
-print(e.length())
+
