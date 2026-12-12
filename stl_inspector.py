@@ -49,6 +49,13 @@ class Triangle:
         length = n.length()
         return Vector3(n.x/length, n.y/length, n.z/length) if length != 0 else Vector3(0, 0, 0)
 
-    
-    
+
+class Mesh:
+    def __init__(self, triangles):
+        self.triangles = triangles
+
+    def __len__(self):
+        return len(self.triangles)
+
+
 

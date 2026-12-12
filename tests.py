@@ -1,4 +1,4 @@
-from stl_inspector import Vector3, Triangle
+from stl_inspector import Vector3, Triangle, Mesh
 
 a = Vector3(1,0, 0)
 b = Vector3(0, 1, 0)
@@ -14,3 +14,7 @@ assert d.dot(e) == 32
 assert n.x  == 0.0
 assert n.y  == 0.0
 assert n.z  == 1.0
+
+
+m = Mesh([t, t])
+assert len(m) == 2
