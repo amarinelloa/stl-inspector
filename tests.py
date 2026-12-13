@@ -31,3 +31,10 @@ box = m.size()
 assert box.x == 1
 assert box.y == 1
 assert box.z == 0
+
+stl = Mesh.from_ascii_stl("test_box.stl")
+assert len(stl) == 12
+box_s = stl.size()
+assert box_s.x == 20.0
+assert box_s.y == 10.0
+assert box_s.z == 5.0

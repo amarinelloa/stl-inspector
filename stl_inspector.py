@@ -54,6 +54,21 @@ class Mesh:
     def __init__(self, triangles):
         self.triangles = triangles
 
+    @classmethod
+    def from_ascii_stl(cls, path):
+        points = []
+        triangles = []
+        with open(path) as f:
+            for line in f:
+                words = line.split()
+                
+                if words[0] == "vertex":
+                    points.append(Vector3(float(words[1]), float(words[2]), float(words[3])))
+
+        for i in range (0, len(points),3):
+            triangles.append(Triangle(points[i], points[i + 1], points[i + 2]))
+        return cls(triangles)
+
     def __len__(self):
         return len(self.triangles)
 
@@ -77,3 +92,4 @@ class Mesh:
     def size(self):
         lo, hi = self.bounding_box()
         return hi - lo
+
