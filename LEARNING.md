@@ -18,3 +18,10 @@
 - Stopped: on `main`, all tests pass.
 - Hard: `self` vs `cls`; `line` vs `words` after split; copy-paste bugs (x instead of z); where a line lives (indentation); print vs assert.
 - Next: Day 4 from the plan. Warm-up: replace the Copilot one-liner in `normal()` with my own `if`.
+
+## Week 1, Day 4 (13 Dec 2026)
+- Learned: 2 types of STL (ASCII text vs binary). Binary = header 80 + count 4 + 50 bytes per triangle. Open with "rb", f.read(n), struct.unpack("<I") and ("<12fH"). Bytes vs text: b"solid" != "solid".
+- Built: Mesh.from_binary_stl (loop count times, 3 Vector3 -> 1 Triangle, return cls), Mesh.load (peek 5 bytes, call cls.from_...). cube_binary.stl from Blender (684 bytes, 12 triangles). PR #7 squash-merged.
+- Stopped: on main, all tests pass.
+- Hard: read() must be inside the loop; can't loop over a number (use range); Triangle needs 3 Vector3, not floats; return cls.from_...(), not cls(Mesh...).
+- Next: Day 5 from the plan. Warm-up: replace the Copilot one-liner in normal() with my own if.
