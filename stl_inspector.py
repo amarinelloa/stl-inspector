@@ -73,3 +73,7 @@ class Mesh:
         min_corner = Vector3(min(xs), min(ys), min(zs))
         max_corner = Vector3(max(xs), max(ys), max(zs))
         return min_corner, max_corner
+
+    def size(self):
+        lo, hi = self.bounding_box()
+        return hi - lo

@@ -27,3 +27,7 @@ assert hi.x == 1
 assert hi.y == 1
 assert hi.z == 0
 
+box = m.size()
+assert box.x == 1
+assert box.y == 1
+assert box.z == 0
