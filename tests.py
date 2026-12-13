@@ -11,10 +11,19 @@ t = Triangle(a, b, c)
 n = t.normal()
 assert t.area() == 0.5
 assert d.dot(e) == 32
-assert n.x  == 0.0
-assert n.y  == 0.0
-assert n.z  == 1.0
+assert n.x == 0.0
+assert n.y == 0.0
+assert n.z == 1.0
 
 
 m = Mesh([t, t])
 assert len(m) == 2
+
+lo, hi = m.bounding_box()
+assert lo.x == 0
+assert lo.y == 0
+assert lo.z == 0
+assert hi.x == 1
+assert hi.y == 1
+assert hi.z == 0
+

@@ -57,5 +57,19 @@ class Mesh:
     def __len__(self):
         return len(self.triangles)
 
-
-
+    def bounding_box(self):
+        points = []
+        for triangle in self.triangles:
+            points.append(triangle.a)
+            points.append(triangle.b)
+            points.append(triangle.c)
+        xs = []
+        ys = []
+        zs = []
+        for p in points:
+            xs.append(p.x)
+            ys.append(p.y)
+            zs.append(p.z)
+        min_corner = Vector3(min(xs), min(ys), min(zs))
+        max_corner = Vector3(max(xs), max(ys), max(zs))
+        return min_corner, max_corner
