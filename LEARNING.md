@@ -11,3 +11,10 @@
 - Git: git show, git diff, git restore, gh pr edit. Push -u = first push of a branch, not of the day.
 - Hard: don't invent dunders; == on objects compares "same box", not values; test lines in commits; file names (tests.py!).
 - Next: Day 3, Mesh + reading ASCII STL. Maybe __eq__ for Vector3. Replace the Copilot one-liner in normal() with your own if.
+
+## Week 1, Day 3 (13 Dec 2026)
+- Learned: class = cutter, object = cookie. @classmethod gets `cls` (the class), not `self`, so it can build a new object: `Mesh.from_ascii_stl(path)` returns `cls(triangles)`. Also `__len__`, `open()` + `split()`, `float()`, `range(0, n, 3)`, unpacking `lo, hi = ...`.
+- Built: Mesh with `__len__`, `bounding_box()` (2 Vector3), `size()`, `from_ascii_stl()`; `test_box.stl` (20x10x5, 12 triangles) + asserts. PR #5 squash-merged.
+- Stopped: on `main`, all tests pass.
+- Hard: `self` vs `cls`; `line` vs `words` after split; copy-paste bugs (x instead of z); where a line lives (indentation); print vs assert.
+- Next: Day 4 from the plan. Warm-up: replace the Copilot one-liner in `normal()` with my own `if`.
