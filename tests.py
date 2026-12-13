@@ -32,9 +32,19 @@ assert box.x == 1
 assert box.y == 1
 assert box.z == 0
 
-stl = Mesh.from_ascii_stl("test_box.stl")
-assert len(stl) == 12
-box_s = stl.size()
+stl_text = Mesh.from_ascii_stl("test_box.stl")
+assert len(stl_text) == 12
+box_s = stl_text.size()
 assert box_s.x == 20.0
 assert box_s.y == 10.0
 assert box_s.z == 5.0
+
+stl_binary = Mesh.from_binary_stl("cube_binary.stl")
+assert len(stl_binary) == 12
+box_b = stl_binary.size()
+assert box_b.x == 2.0
+assert box_b.y == 2.0
+assert box_b.z == 2.0
+
+assert len(Mesh.load("cube_binary.stl")) == 12
+assert len(Mesh.load("test_box.stl")) ==12

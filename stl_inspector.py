@@ -1,3 +1,5 @@
+import struct
+
 class Vector3:
     def __init__(self, x, y, z):
         self.x = x
@@ -68,6 +70,36 @@ class Mesh:
         for i in range (0, len(points),3):
             triangles.append(Triangle(points[i], points[i + 1], points[i + 2]))
         return cls(triangles)
+    
+    @classmethod
+    def from_binary_stl(cls, path):
+        triangles = []
+
+        with open(path, "rb") as f:
+            header = f.read(80)
+            count = struct.unpack("<I", f.read(4))[0]
+            
+
+            for _ in range(count):
+                data = struct.unpack("<12fH", f.read(50))
+
+                a = Vector3(data[3], data[4], data[5])
+                b = Vector3(data[6], data[7], data[8])
+                c = Vector3(data[9], data[10], data[11])
+
+                triangles.append(Triangle(a, b, c))
+
+        return cls(triangles)
+
+    @classmethod
+    def load(cls, path):
+        with open(path, "rb") as f:
+            start = f.read(5)
+        if start == b"solid":
+            return cls.from_ascii_stl(path)
+        else:
+            return cls.from_binary_stl(path)
+  
 
     def __len__(self):
         return len(self.triangles)
@@ -92,4 +124,4 @@ class Mesh:
     def size(self):
         lo, hi = self.bounding_box()
         return hi - lo
-
+    
