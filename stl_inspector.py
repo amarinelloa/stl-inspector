@@ -49,6 +49,47 @@ class Triangle:
         length = n.length()
         return Vector3(n.x/length, n.y/length, n.z/length) if length != 0 else Vector3(0, 0, 0)
 
-    
-    
+
+class Mesh:
+    def __init__(self, triangles):
+        self.triangles = triangles
+
+    @classmethod
+    def from_ascii_stl(cls, path):
+        points = []
+        triangles = []
+        with open(path) as f:
+            for line in f:
+                words = line.split()
+                
+                if words[0] == "vertex":
+                    points.append(Vector3(float(words[1]), float(words[2]), float(words[3])))
+
+        for i in range (0, len(points),3):
+            triangles.append(Triangle(points[i], points[i + 1], points[i + 2]))
+        return cls(triangles)
+
+    def __len__(self):
+        return len(self.triangles)
+
+    def bounding_box(self):
+        points = []
+        for triangle in self.triangles:
+            points.append(triangle.a)
+            points.append(triangle.b)
+            points.append(triangle.c)
+        xs = []
+        ys = []
+        zs = []
+        for p in points:
+            xs.append(p.x)
+            ys.append(p.y)
+            zs.append(p.z)
+        min_corner = Vector3(min(xs), min(ys), min(zs))
+        max_corner = Vector3(max(xs), max(ys), max(zs))
+        return min_corner, max_corner
+
+    def size(self):
+        lo, hi = self.bounding_box()
+        return hi - lo
 
