@@ -45,3 +45,6 @@ box_b = stl_binary.size()
 assert box_b.x == 2.0
 assert box_b.y == 2.0
 assert box_b.z == 2.0
+
+assert len(Mesh.load("cube_binary.stl")) == 12
+assert len(Mesh.load("test_box.stl")) ==12

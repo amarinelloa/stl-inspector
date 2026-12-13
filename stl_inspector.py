@@ -91,6 +91,15 @@ class Mesh:
 
         return cls(triangles)
 
+    @classmethod
+    def load(cls, path):
+        with open(path, "rb") as f:
+            start = f.read(5)
+        if start == b"solid":
+            return cls.from_ascii_stl(path)
+        else:
+            return cls.from_binary_stl(path)
+  
 
     def __len__(self):
         return len(self.triangles)
