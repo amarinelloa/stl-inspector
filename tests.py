@@ -50,7 +50,7 @@ assert box_b.z == 2.0
 box_test = Mesh.load("test_box.stl")
 box_test_b = Mesh.load("cube_binary.stl")
 assert len(box_test_b) == 12
-assert len(box_test) ==12
+assert len(box_test) == 12
 
 assert math.isclose(box_test.surface_area(), 700)
 assert math.isclose(box_test_b.surface_area(), 24)
