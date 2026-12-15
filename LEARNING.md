@@ -25,3 +25,10 @@
 - Stopped: on main, all tests pass.
 - Hard: read() must be inside the loop; can't loop over a number (use range); Triangle needs 3 Vector3, not floats; return cls.from_...(), not cls(Mesh...).
 - Next: Day 5 from the plan. Warm-up: replace the Copilot one-liner in normal() with my own if.
+
+## Week 1, Day 5 (15 Dec 2026)
+- Learned: surface area = sum of all triangle areas. Volume = sum of signed pyramids (tetrahedra) from (0,0,0): a.dot(b.cross(c)) / 6. The sign (+/-) cancels the "outside air", so any point works (table story: 15 - 5 = 10). Floats are not exact (999.9999999999999): never use == on floats, use math.isclose().
+- Built: Mesh.surface_area() and Mesh.volume() + tests with math.isclose (box: 700 / 1000, Blender cube: 24 / 8). PR #11 squash-merged.
+- Git: my first merge conflict! <<<<<<< / ======= / >>>>>>> markers, fix, git add, git commit closes "merge mode". git merge, git log --oneline, git branch -d (safe) vs -D (force), git branch -m (rename), git diff, uncommitted changes travel with you between branches.
+- Hard: I renamed main by accident (checkout -b never ran: no answer from git = warning!). Cutter vs cookie again (Triangle.area(face), Triangle.a → face.area(), face.a). Running the tests, not only writing them. Same caption on two commits.
+- Next: Day 6, command-line tool with argparse + --compare + GitHub Issues. Decide: do the normal() warm-up, or remove it from the list.
