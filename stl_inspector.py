@@ -131,3 +131,9 @@ class Mesh:
         for face in self.triangles:
             total_area += face.area()
         return total_area
+
+    def volume(self):
+        total_volume = 0 
+        for face in self.triangles:
+            total_volume += face.a.dot(face.b.cross(face.c)) /6
+        return total_volume

@@ -1,4 +1,5 @@
 from stl_inspector import Vector3, Triangle, Mesh
+import math
 
 a = Vector3(1,0, 0)
 b = Vector3(0, 1, 0)
@@ -51,6 +52,7 @@ box_test_b = Mesh.load("cube_binary.stl")
 assert len(box_test_b) == 12
 assert len(box_test) ==12
 
-assert box_test.surface_area() == 700
-assert box_test_b.surface_area() == 24
-
+assert math.isclose(box_test.surface_area(), 700)
+assert math.isclose(box_test_b.surface_area(), 24)
+assert math.isclose(box_test.volume(), 1000)
+assert math.isclose(box_test_b.volume(), 8)
