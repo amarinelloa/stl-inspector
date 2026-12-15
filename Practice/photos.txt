@@ -1,0 +1,5 @@
+# my best photos
+DSC0042.jpg 250 100
+
+DSC0050.jpg 1000 800
+DSC0051.jpg 60 3200
