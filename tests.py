@@ -46,5 +46,11 @@ assert box_b.x == 2.0
 assert box_b.y == 2.0
 assert box_b.z == 2.0
 
-assert len(Mesh.load("cube_binary.stl")) == 12
-assert len(Mesh.load("test_box.stl")) ==12
+box_test = Mesh.load("test_box.stl")
+box_test_b = Mesh.load("cube_binary.stl")
+assert len(box_test_b) == 12
+assert len(box_test) ==12
+
+assert box_test.surface_area() == 700
+assert box_test_b.surface_area() == 24
+

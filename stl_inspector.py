@@ -125,3 +125,9 @@ class Mesh:
         lo, hi = self.bounding_box()
         return hi - lo
     
+
+    def surface_area(self):
+        total_area = 0
+        for face in self.triangles:
+            total_area += face.area()
+        return total_area
