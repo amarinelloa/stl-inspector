@@ -1,4 +1,5 @@
 import struct
+import argparse
 
 class Vector3:
     def __init__(self, x, y, z):
@@ -139,5 +140,9 @@ class Mesh:
         return total_volume
 
 if __name__ == "__main__":
-    stl = Mesh.load("cube_binary.stl")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", help = "Path to the STL file")
+    args = parser.parse_args()
+
+    stl = Mesh.load(args.path)
     print(len(stl))
