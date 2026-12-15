@@ -137,3 +137,7 @@ class Mesh:
         for face in self.triangles:
             total_volume += face.a.dot(face.b.cross(face.c)) /6
         return total_volume
+
+if __name__ == "__main__":
+    stl = Mesh.load("cube_binary.stl")
+    print(len(stl))
