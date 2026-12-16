@@ -140,17 +140,27 @@ class Mesh:
             total_volume += face.a.dot(face.b.cross(face.c)) /6
         return total_volume
 
+
+def stl_info(mesh, stl_path):
+    print(f"File: {os.path.basename(stl_path)}")
+    print(f"Triangles: {len(mesh)}")
+    stl_size = mesh.size()
+    print(f"Size: {stl_size.x:.2f} x {stl_size.y:.2f} x {stl_size.z:.2f}")
+    print(f"Area: {mesh.surface_area():.2f}")
+    print(f"Volume: {mesh.volume():.2f}")
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", help = "Path to the STL file")
+    parser.add_argument("--compare", help="compare two STL Files")
     args = parser.parse_args()
+
     stl = Mesh.load(args.path)
+    stl_info(stl, args.path)
 
-    print(f"File: {os.path.basename(args.path)}")
-    print(f"Triangles: {len(stl)}")
-    stl_size = stl.size()
-    print(f"Size: {stl_size.x:.2f} x {stl_size.y:.2f} x {stl_size.z:.2f}")
-    print(f"Area: {stl.surface_area():.2f}")
-    print(f"Volume: {stl.volume():.2f}")
+    if args.compare:
+        print("\n----------------------------\n")
 
+        stl_2 = Mesh.load(args.compare)
+        stl_info(stl_2, args.compare)
 
