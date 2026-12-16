@@ -149,10 +149,12 @@ def stl_info(mesh, stl_path):
     print(f"Area: {mesh.surface_area():.2f}")
     print(f"Volume: {mesh.volume():.2f}")
 
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("path", help = "Path to the STL file")
-    parser.add_argument("--compare", help="compare two STL Files")
+    parser.add_argument("path", help="Path to the STL file")
+    parser.add_argument("--compare", help="Compare two STL files")
     args = parser.parse_args()
 
     stl = Mesh.load(args.path)
