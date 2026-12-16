@@ -32,3 +32,10 @@
 - Git: my first merge conflict! <<<<<<< / ======= / >>>>>>> markers, fix, git add, git commit closes "merge mode". git merge, git log --oneline, git branch -d (safe) vs -D (force), git branch -m (rename), git diff, uncommitted changes travel with you between branches.
 - Hard: I renamed main by accident (checkout -b never ran: no answer from git = warning!). Cutter vs cookie again (Triangle.area(face), Triangle.a → face.area(), face.a). Running the tests, not only writing them. Same caption on two commits.
 - Next: Day 6, command-line tool with argparse + --compare + GitHub Issues. Decide: do the normal() warm-up, or remove it from the list.
+
+## Week 1, Day 6 (15–16 Dec)
+- **Learned:** `if __name__ == "__main__":` (import runs the whole file), argparse (positional `path`, optional `--compare`, `help=`, free `-h`), `None` when an option is missing, `:.2f` number format, moving code into a function, writing GitHub Issues (What / Steps / Expected / Actual).
+- **Built:** `python3 stl_inspector.py <file> [--compare <file2>]` prints a report (triangles, size, area, volume). Opened Issues #13 and #14. PR #15 merged.
+- **Where I stopped:** on clean `main`, Day 6 done. Bugs #13 and #14 written down, not fixed yet.
+- **Hard:** don't name variables `min`/`max`/`sum`; a function must use only its inputs (my `stl` bug worked by luck); copy-paste bugs (`stl` vs `stl_2`); read my output and caption before I send.
+- **Next:** Day 7: tag + GitHub Release for STL Inspector v1.0.
