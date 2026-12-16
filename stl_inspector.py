@@ -1,5 +1,6 @@
 import struct
 import argparse
+import os
 
 class Vector3:
     def __init__(self, x, y, z):
@@ -143,6 +144,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", help = "Path to the STL file")
     args = parser.parse_args()
-
     stl = Mesh.load(args.path)
-    print(len(stl))
+
+    print(f"File: {os.path.basename(args.path)}")
+    print(f"Triangles: {len(stl)}")
+    stl_size = stl.size()
+    print(f"Size: {stl_size.x:.2f} x {stl_size.y:.2f} x {stl_size.z:.2f}")
+    print(f"Area: {stl.surface_area():.2f}")
+    print(f"Volume: {stl.volume():.2f}")
+
+
