@@ -39,3 +39,10 @@
 - **Where I stopped:** on clean `main`, Day 6 done. Bugs #13 and #14 written down, not fixed yet.
 - **Hard:** don't name variables `min`/`max`/`sum`; a function must use only its inputs (my `stl` bug worked by luck); copy-paste bugs (`stl` vs `stl_2`); read my output and caption before I send.
 - **Next:** Day 7: tag + GitHub Release for STL Inspector v1.0.
+
+## Week 1, Day 7 (16–17 Dec)
+- **Learned:** git tags (a fixed label on one commit, pushed with `git push origin v1.0`), GitHub Releases (a GitHub page built on a tag, with notes + zip), `origin/main` is only my Mac's old photo of GitHub (`git pull`, `git fetch --prune`), `git diff --cached`, `ZeroDivisionError`, `math.isclose` needs `abs_tol` when comparing with 0.
+- **Built:** README in my own words (PR #18, typo fixes #19, #20), tag `v1.0` + Release STL Inspector v1.0. Then PR #21: `normal()` rewritten with my own `if`, unused `header` removed, float tests fixed.
+- **Where I stopped:** Week 1 done, on clean `main`. Issues #13 and #14 still open.
+- **Hard:** reading a diff letter by letter (the `":` typo survived 2 diffs); only writing words I can explain (AI README had words I couldn't explain); not running commands in one paste before reading the output.
+- **Next:** optional bonus: fix #13. Then Week 2: Shape Factory (inheritance).
