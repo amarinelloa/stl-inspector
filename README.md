@@ -30,7 +30,7 @@ python3 stl_inspector.py test_box.stl --compare cube_binary.stl
 ```
 
 ### Run the tests
-From the stl-inspector folder, run:":
+From the stl-inspector folder, run:"
 ```bash
 python3 tests.py
 ```
