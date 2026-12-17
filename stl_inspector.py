@@ -51,7 +51,10 @@ class Triangle:
     def normal(self):
         n = self._edge_cross()
         length = n.length()
-        return Vector3(n.x/length, n.y/length, n.z/length) if length != 0 else Vector3(0, 0, 0)
+        if length != 0:
+            return Vector3(n.x/length, n.y/length, n.z/length)
+        else:
+            return Vector3(0, 0, 0)
 
 
 class Mesh:
@@ -78,7 +81,7 @@ class Mesh:
         triangles = []
 
         with open(path, "rb") as f:
-            header = f.read(80)
+            f.read(80)
             count = struct.unpack("<I", f.read(4))[0]
             
 
